@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "reviews_entity_reviewer_idx" ON "reviews" USING btree ("entity_type","entity_id","reviewer_id");

@@ -1,0 +1,1 @@
+ALTER TABLE "circles" ADD COLUMN "avatar_media_id" uuid;

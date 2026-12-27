@@ -1,0 +1,1 @@
+ALTER TABLE "verification_requests" ADD COLUMN "evidence_type" text DEFAULT 'student_card' NOT NULL;

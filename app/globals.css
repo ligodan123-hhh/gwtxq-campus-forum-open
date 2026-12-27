@@ -1,0 +1,1004 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  [data-theme="sunrise"] {
+    /* v2「布告栏与票根」基础语义色：纸底、墨字、松绿主色 */
+    --background: 72 18% 95%;
+    --foreground: 160 16% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 16% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 16% 11%;
+    --primary: 169 78% 27%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 96 14% 93%;
+    --secondary-foreground: 158 7% 32%;
+    --muted: 96 14% 93%;
+    --muted-foreground: 156 5% 42%;
+    --accent: 46 90% 88%;
+    --accent-foreground: 40 100% 18%;
+    --destructive: 8 70% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 87 13% 86%;
+    --input: 87 13% 86%;
+    --ring: 169 78% 27%;
+
+    /* v2 物件色：木棉（警示/热度）、晨光（高亮）、牛皮纸（闲置价签）、松影、夜信（树洞） */
+    --paper: 72 18% 95%;
+    --kapok: 8 70% 49%;
+    --sun: 43 90% 61%;
+    --sun-soft: 46 90% 88%;
+    --kraft: 39 54% 79%;
+    --kraft-ink: 36 51% 19%;
+    --pine-deep: 170 66% 14%;
+    --letter: 224 25% 15%;
+    --letter-foreground: 220 30% 92%;
+    --radius: 0.75rem;
+    --bottom-nav-clearance: calc(6rem + env(safe-area-inset-bottom));
+
+    /* 支付语义色（预留，emerald 族，与主色 teal 保持可辨识距离） */
+    --payment: 158 64% 42%;
+    --payment-foreground: 0 0% 100%;
+    --payment-muted: 152 76% 96%;
+    --payment-pending: 38 92% 50%;
+    --payment-paid: 158 64% 42%;
+    --payment-refunding: 22 90% 56%;
+    --payment-refunded: 215 12% 50%;
+
+    /* 功能圈 tint（CSS 变量，与 tailwind sunrise.tint* 对应） */
+    --tint-teal: rgba(15, 122, 102, 0.08);
+    --tint-teal-border: rgba(15, 122, 102, 0.16);
+    --tint-teal-text: #0c5e4f;
+    --tint-coral: rgba(239, 123, 104, 0.08);
+    --tint-coral-border: rgba(239, 123, 104, 0.16);
+    --tint-coral-text: #c75847;
+    --tint-gold: rgba(242, 184, 75, 0.10);
+    --tint-gold-border: rgba(242, 184, 75, 0.20);
+    --tint-gold-text: #b8861f;
+    --tint-blue: rgba(45, 125, 210, 0.08);
+    --tint-blue-border: rgba(45, 125, 210, 0.16);
+    --tint-blue-text: #1f63ad;
+    --tint-mint: rgba(94, 210, 179, 0.10);
+    --tint-mint-border: rgba(94, 210, 179, 0.20);
+    --tint-mint-text: #2e8f75;
+    --tint-ink: rgba(38, 50, 56, 0.05);
+    --tint-ink-border: rgba(38, 50, 56, 0.10);
+    --tint-ink-text: #3f5158;
+
+    /* 主题渐变 token：激活态用，与 primary 一致 */
+    --theme-gradient-primary: hsl(var(--primary));
+    --theme-gradient-from: hsl(var(--primary));
+    --theme-gradient-to: hsl(var(--primary) / 0.82);
+
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-strong: rgba(255, 255, 255, 0.97);
+    --surface-muted: rgba(236, 239, 234, 0.9);
+    --glass-border: rgba(23, 32, 29, 0.09);
+    /* v2 顶部保留一层很淡的晨光与松绿光晕，纸面整体仍是平的 */
+    --hero-from: rgba(15, 122, 102, 0.07);
+    --hero-via: rgba(245, 194, 67, 0.12);
+    --hero-to: rgba(243, 244, 239, 0);
+    --app-shadow: 0 10px 28px -24px rgba(23, 32, 29, 0.28);
+    --card-shadow: 0 1px 2px rgba(23, 32, 29, 0.05);
+    --card-shadow-hover: 0 6px 18px -8px rgba(23, 32, 29, 0.14), 0 1px 2px rgba(23, 32, 29, 0.05);
+    --glow: 0 8px 18px -6px rgba(15, 122, 102, 0.32);
+    /* 顶栏/底栏接近不透明，移动端不再做背景模糊 */
+    --header-bg: rgba(243, 244, 239, 0.96);
+  }
+
+  :root {
+    /* v2 动效 token：按压 / 标准 / 进入 / 退出 / 庆祝 */
+    --dur-press: 80ms;
+    --dur-standard: 200ms;
+    --dur-enter: 280ms;
+    --dur-exit: 170ms;
+    --dur-celebrate: 360ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+    --ease-celebrate: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  [data-theme="night"],
+  [data-theme="aurora"],
+  [data-theme="ink"] {
+    /* v2 夜色：墨绿黑底、浅纸字、提亮松绿 */
+    --background: 165 10% 8%;
+    --foreground: 156 13% 92%;
+    --card: 168 9% 11%;
+    --card-foreground: 156 13% 92%;
+    --popover: 168 9% 11%;
+    --popover-foreground: 156 13% 92%;
+    --primary: 167 53% 50%;
+    --primary-foreground: 165 48% 8%;
+    --secondary: 163 9% 15%;
+    --secondary-foreground: 156 10% 82%;
+    --muted: 163 9% 15%;
+    --muted-foreground: 156 5% 58%;
+    --accent: 43 40% 20%;
+    --accent-foreground: 45 90% 80%;
+    --destructive: 8 70% 58%;
+    --destructive-foreground: 165 48% 8%;
+    --border: 165 9% 18%;
+    --input: 165 9% 18%;
+    --ring: 167 53% 50%;
+
+    --paper: 165 10% 8%;
+    --kapok: 8 70% 60%;
+    --sun: 43 85% 62%;
+    --sun-soft: 43 40% 20%;
+    --kraft: 36 22% 24%;
+    --kraft-ink: 39 54% 82%;
+    --pine-deep: 170 45% 12%;
+    --letter: 224 25% 12%;
+    --letter-foreground: 220 30% 92%;
+
+    /* 支付语义色（暗色） */
+    --payment: 158 62% 48%;
+    --payment-foreground: 236 30% 8%;
+    --payment-muted: 160 44% 18%;
+    --payment-pending: 40 94% 58%;
+    --payment-paid: 158 62% 48%;
+    --payment-refunding: 24 92% 62%;
+    --payment-refunded: 215 14% 60%;
+
+    --tint-teal: rgba(60, 194, 166, 0.12);
+    --tint-teal-border: rgba(60, 194, 166, 0.24);
+    --tint-teal-text: #6fd8c1;
+    --tint-coral: rgba(251, 146, 128, 0.12);
+    --tint-coral-border: rgba(251, 146, 128, 0.24);
+    --tint-coral-text: #fca5a5;
+    --tint-gold: rgba(253, 204, 110, 0.14);
+    --tint-gold-border: rgba(253, 204, 110, 0.26);
+    --tint-gold-text: #fcd34d;
+    --tint-blue: rgba(96, 165, 250, 0.12);
+    --tint-blue-border: rgba(96, 165, 250, 0.24);
+    --tint-blue-text: #93c5fd;
+    --tint-mint: rgba(110, 231, 196, 0.14);
+    --tint-mint-border: rgba(110, 231, 196, 0.26);
+    --tint-mint-text: #6ee7b7;
+    --tint-ink: rgba(226, 232, 240, 0.06);
+    --tint-ink-border: rgba(226, 232, 240, 0.14);
+    --tint-ink-text: #cbd5e1;
+
+    /* 主题渐变 token（夜间） */
+    --theme-gradient-primary: hsl(var(--primary));
+    --theme-gradient-from: hsl(var(--primary));
+    --theme-gradient-to: hsl(var(--primary) / 0.82);
+
+    --surface: rgba(26, 31, 30, 0.88);
+    --surface-strong: rgba(26, 31, 30, 0.97);
+    --surface-muted: rgba(34, 41, 39, 0.9);
+    --glass-border: rgba(233, 238, 236, 0.09);
+    --hero-from: rgba(60, 194, 166, 0.08);
+    --hero-via: rgba(227, 180, 76, 0.06);
+    --hero-to: rgba(18, 22, 21, 0);
+    --app-shadow: 0 14px 36px -28px rgba(0, 0, 0, 0.7);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 8px 22px -10px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --glow: 0 8px 18px -6px rgba(60, 194, 166, 0.3);
+    --header-bg: rgba(18, 22, 21, 0.96);
+  }
+
+  [data-theme="ocean"] {
+    --background: 205 70% 99%;
+    --primary: 202 70% 46%;
+    --ring: 202 70% 46%;
+    --accent: 191 65% 91%;
+    --accent-foreground: 204 50% 24%;
+    --hero-via: rgba(205, 238, 250, 0.62);
+    --hero-to: rgba(231, 248, 255, 0.46);
+    --glow: 0 10px 22px rgba(35, 134, 200, 0.22);
+  }
+
+  [data-theme="kapok"] {
+    --background: 22 70% 99%;
+    --primary: 8 60% 56%;
+    --ring: 8 60% 56%;
+    --accent: 30 82% 91%;
+    --accent-foreground: 12 44% 25%;
+    --hero-via: rgba(255, 226, 216, 0.58);
+    --hero-to: rgba(255, 242, 220, 0.42);
+    --glow: 0 10px 22px rgba(215, 103, 85, 0.2);
+  }
+
+  [data-theme="library"] {
+    --background: 45 70% 99%;
+    --primary: 41 35% 41%;
+    --ring: 41 35% 41%;
+    --accent: 43 65% 90%;
+    --accent-foreground: 37 40% 23%;
+    --hero-via: rgba(247, 233, 196, 0.54);
+    --hero-to: rgba(255, 248, 224, 0.45);
+    --glow: 0 10px 22px rgba(141, 117, 69, 0.2);
+  }
+
+  [data-theme="jade"] {
+    --background: 148 42% 99%;
+    --primary: 164 51% 32%;
+    --ring: 164 51% 32%;
+    --accent: 151 45% 90%;
+    --accent-foreground: 165 42% 22%;
+    --hero-via: rgba(215, 241, 229, 0.58);
+    --hero-to: rgba(240, 250, 241, 0.44);
+    --glow: 0 10px 22px rgba(40, 125, 105, 0.2);
+  }
+
+  [data-theme="violet"] {
+    --background: 260 65% 99%;
+    --primary: 263 39% 53%;
+    --ring: 263 39% 53%;
+    --accent: 250 58% 92%;
+    --accent-foreground: 261 38% 26%;
+    --hero-via: rgba(226, 218, 249, 0.58);
+    --hero-to: rgba(239, 243, 255, 0.46);
+    --glow: 0 10px 22px rgba(118, 86, 184, 0.2);
+  }
+
+  [data-theme="citrus"] {
+    --background: 84 45% 99%;
+    --primary: 174 48% 37%;
+    --ring: 174 48% 37%;
+    --accent: 42 78% 91%;
+    --accent-foreground: 36 48% 24%;
+    --hero-via: rgba(218, 242, 231, 0.55);
+    --hero-to: rgba(255, 239, 201, 0.42);
+    --glow: 0 10px 22px rgba(49, 139, 130, 0.2);
+  }
+
+  [data-theme="aurora"] {
+    --primary: 174 62% 52%;
+    --ring: 174 62% 52%;
+    --accent: 257 50% 34%;
+    --theme-gradient-from: #36d2c1;
+    --theme-gradient-to: #9a7cff;
+    --hero-from: rgba(54, 210, 193, 0.22);
+    --hero-via: rgba(92, 111, 222, 0.18);
+    --hero-to: rgba(154, 124, 255, 0.2);
+  }
+
+  [data-theme="ink"] {
+    --background: 204 35% 8%;
+    --card: 204 27% 11%;
+    --popover: 204 27% 11%;
+    --primary: 201 34% 62%;
+    --ring: 201 34% 62%;
+    --accent: 42 38% 32%;
+    --border: 205 18% 21%;
+    --theme-gradient-from: #79a9c5;
+    --theme-gradient-to: #d5b778;
+    --hero-from: rgba(121, 169, 197, 0.19);
+    --hero-via: rgba(45, 66, 79, 0.22);
+    --hero-to: rgba(213, 183, 120, 0.14);
+  }
+
+  [data-theme="sunrise"] {
+    color-scheme: light;
+  }
+
+  [data-theme="night"],
+  [data-theme="aurora"],
+  [data-theme="ink"],
+  .dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-clip bg-background text-foreground antialiased;
+    /* 只用系统已装的中文字体，不额外下载 CJK 字体文件 */
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Segoe UI", sans-serif;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease;
+  }
+
+  :is(button, a, [role="button"], .tap-feedback) {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 640px) {
+    :is(
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      textarea,
+      select
+    ) {
+      font-size: 16px;
+    }
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-[1180px] px-4 pt-2 sm:px-5 lg:px-6;
+    padding-bottom: var(--bottom-nav-clearance);
+  }
+
+  @media (min-width: 1024px) {
+    .page-shell {
+      padding-bottom: 2rem;
+    }
+  }
+
+  .sunrise-band {
+    background:
+      radial-gradient(circle at 10% -6%, var(--hero-from), transparent 16rem),
+      radial-gradient(circle at 92% -2%, var(--hero-via), transparent 18rem),
+      radial-gradient(circle at 50% 30%, var(--hero-to), transparent 22rem),
+      linear-gradient(180deg, hsl(var(--background) / 0.99), hsl(var(--background) / 0.98) 46%, hsl(var(--background) / 0.97)),
+      hsl(var(--background));
+    transition: background 220ms ease;
+  }
+
+  .surface-line {
+    @apply border;
+    background: var(--surface-strong);
+    border-color: var(--glass-border);
+    box-shadow: var(--app-shadow);
+  }
+
+  .theme-surface {
+    @apply border;
+    background: var(--surface-strong);
+    border-color: var(--glass-border);
+    box-shadow: var(--app-shadow);
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease,
+      transform 200ms ease;
+  }
+
+  .theme-card {
+    @apply border;
+    background: hsl(var(--card));
+    border-color: var(--glass-border);
+    box-shadow: var(--card-shadow);
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease,
+      transform 200ms ease;
+  }
+
+  /* 只在有真实悬停的设备上浮起，避免手机点按后卡片停在"悬停"位移状态 */
+  @media (hover: hover) and (pointer: fine) {
+    .theme-card:hover {
+      box-shadow: var(--card-shadow-hover);
+      transform: translateY(-2px);
+    }
+  }
+
+  /* ==== APP22 微交互 token（对齐交互基线） ==== */
+  /* 骨架屏 shimmer：从左到右高光扫过，1.4s 循环 */
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+    background: hsl(var(--muted) / 0.55);
+  }
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--foreground) / 0.08),
+      transparent
+    );
+    animation: skeleton-shimmer-sweep 1.4s ease-in-out infinite;
+  }
+  @keyframes skeleton-shimmer-sweep {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Dialog / Sheet 遮罩：fade in */
+  .dialog-overlay {
+    animation: dialog-overlay-fade 200ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes dialog-overlay-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Dialog 居中卡片：scale 0.9→1 + fade，spring 减速 */
+  .dialog-panel {
+    animation: dialog-panel-in 250ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes dialog-panel-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* 下拉面板：scale 0.95→1 + fade，150ms */
+  .dropdown-panel {
+    transform-origin: top center;
+    animation: dropdown-panel-in 150ms cubic-bezier(0, 0, 0.2, 1) both;
+  }
+  @keyframes dropdown-panel-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  /* 点赞 / 收藏 spring 弹跳：1→1.3→1 */
+  .icon-spring {
+    animation: icon-spring-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes icon-spring-pop {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(1.3);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Toast：fade + 轻微 translateY(10px→0)，200ms */
+  .toast-toast {
+    animation: toast-in 200ms cubic-bezier(0, 0, 0.2, 1) both;
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  /* 现代表格：斑马纹 + 行 hover + 圆角容器配合 */
+  .table-modern tbody tr {
+    transition: background-color 150ms ease;
+  }
+  .table-modern tbody tr:nth-child(even) {
+    background: hsl(var(--secondary) / 0.28);
+  }
+  .table-modern tbody tr:hover {
+    background: hsl(var(--secondary) / 0.6);
+  }
+
+  .theme-panel {
+    @apply border;
+    background: hsl(var(--secondary) / 0.46);
+    border-color: var(--glass-border);
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease,
+      transform 200ms ease;
+  }
+
+  /* ==== Direction-A 毛玻璃家族（更轻的 blur，更干净） ==== */
+  .frosted-shell {
+    @apply border;
+    background: var(--header-bg);
+    border-color: var(--glass-border);
+    box-shadow: 0 12px 34px -26px rgba(38, 55, 72, 0.28);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+  }
+
+  .frosted-nav {
+    @apply border-x-0 border-b border-t-0;
+    background: var(--header-bg);
+    border-color: var(--glass-border);
+    box-shadow: var(--app-shadow);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+
+  .frosted-sheet {
+    @apply border;
+    background: var(--surface-strong);
+    border-color: var(--glass-border);
+    box-shadow: 0 18px 52px -32px rgba(28, 38, 52, 0.42);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+  }
+
+  .frosted-chipbar {
+    @apply border;
+    background: var(--surface);
+    border-color: var(--glass-border);
+    box-shadow: 0 6px 18px -14px rgba(38, 55, 72, 0.26);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    backdrop-filter: saturate(180%) blur(10px);
+  }
+
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .frosted-shell,
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .frosted-nav {
+    background: var(--header-bg);
+    border-color: var(--glass-border);
+    box-shadow: 0 18px 48px -32px rgba(0, 0, 0, 0.60);
+  }
+
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .frosted-sheet,
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .frosted-chipbar {
+    background: var(--surface-strong);
+    border-color: var(--glass-border);
+    box-shadow: 0 18px 48px -32px rgba(0, 0, 0, 0.60);
+  }
+
+  @supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+    .frosted-shell,
+    .frosted-nav,
+    .frosted-sheet,
+    .frosted-chipbar {
+      background: hsl(var(--card));
+    }
+  }
+
+  /* Fixed translucent layers trigger expensive recomposition on Android.
+     v2：移动端顶栏、底栏、外壳也不再做背景模糊，用接近不透明的纸色代替，滚动时不再逐帧重算。 */
+  @media (max-width: 640px) {
+    .frosted-shell,
+    .frosted-nav,
+    .frosted-sheet,
+    .frosted-chipbar {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .frosted-shell,
+    .frosted-nav {
+      background: var(--header-bg);
+    }
+
+    .frosted-sheet,
+    .frosted-chipbar {
+      background: hsl(var(--card));
+    }
+
+    :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .frosted-sheet,
+    :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .frosted-chipbar {
+      background: hsl(var(--card));
+    }
+  }
+
+  .theme-soft-border {
+    border-color: var(--glass-border);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tap-feedback {
+    @apply transition duration-200 active:scale-[0.98];
+  }
+
+  /* ==== Direction-A 功能圈 tint 卡片（发布页 & 圈子页用） ==== */
+  .accent-card {
+    @apply relative overflow-hidden rounded-xl2 border tap-feedback;
+    transition:
+      transform 200ms ease,
+      box-shadow 220ms ease,
+      border-color 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .accent-card-teal {
+    background: var(--tint-teal);
+    border-color: var(--tint-teal-border);
+  }
+
+  .accent-card-coral {
+    background: var(--tint-coral);
+    border-color: var(--tint-coral-border);
+  }
+
+  .accent-card-gold {
+    background: var(--tint-gold);
+    border-color: var(--tint-gold-border);
+  }
+
+  .accent-card-blue {
+    background: var(--tint-blue);
+    border-color: var(--tint-blue-border);
+  }
+
+  .accent-card-mint {
+    background: var(--tint-mint);
+    border-color: var(--tint-mint-border);
+  }
+
+  .accent-card-ink {
+    background: var(--tint-ink);
+    border-color: var(--tint-ink-border);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .accent-card:hover {
+      box-shadow: 0 10px 22px -14px rgba(28, 40, 56, 0.20);
+      transform: translateY(-1px);
+    }
+  }
+
+  .accent-icon {
+    @apply flex items-center justify-center rounded-[12px];
+  }
+
+  .accent-icon-teal {
+    background: rgba(15, 122, 102, 0.14);
+    color: #0f7a66;
+  }
+
+  .accent-icon-coral {
+    background: rgba(239, 123, 104, 0.20);
+    color: #c75847;
+  }
+
+  .accent-icon-gold {
+    background: rgba(242, 184, 75, 0.22);
+    color: #b8861f;
+  }
+
+  .accent-icon-blue {
+    background: rgba(45, 125, 210, 0.18);
+    color: #1f63ad;
+  }
+
+  .accent-icon-mint {
+    background: rgba(94, 210, 179, 0.22);
+    color: #2e8f75;
+  }
+
+  .accent-icon-ink {
+    background: rgba(38, 50, 56, 0.10);
+    color: #3f5158;
+  }
+
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .accent-icon-teal { color: #5eead4; }
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .accent-icon-coral { color: #fca5a5; }
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .accent-icon-gold { color: #fcd34d; }
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .accent-icon-blue { color: #93c5fd; }
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .accent-icon-mint { color: #6ee7b7; }
+  :is([data-theme="night"], [data-theme="aurora"], [data-theme="ink"]) .accent-icon-ink { color: #cbd5e1; }
+
+  /* ==== Direction-A 芯片 / tag / tab（首页 feed tabs 用） ==== */
+  .chip-a {
+    @apply inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition tap-feedback;
+    color: hsl(var(--muted-foreground));
+    background: hsl(var(--secondary) / 0.55);
+    border: 1px solid transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .chip-a:hover,
+    .message-primary-tab:not([aria-selected="true"]):hover {
+      color: hsl(var(--foreground) / 0.8);
+      background: hsl(var(--secondary));
+    }
+  }
+
+  .chip-a-active {
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
+    box-shadow: 0 4px 14px -6px hsl(var(--primary) / 0.48);
+  }
+
+  /* ==== 支付语义色工具类（预留） ==== */
+  .bg-payment { background: hsl(var(--payment)); color: hsl(var(--payment-foreground)); }
+  .bg-payment-muted { background: hsl(var(--payment-muted)); color: hsl(var(--payment)); }
+  .bg-payment-pending { background: hsl(var(--payment-pending) / 0.14); color: hsl(var(--payment-pending)); }
+  .bg-payment-paid { background: hsl(var(--payment-paid) / 0.14); color: hsl(var(--payment-paid)); }
+  .bg-payment-refunding { background: hsl(var(--payment-refunding) / 0.14); color: hsl(var(--payment-refunding)); }
+  .bg-payment-refunded { background: hsl(var(--payment-refunded) / 0.14); color: hsl(var(--payment-refunded)); }
+  .text-payment { color: hsl(var(--payment)); }
+  .text-payment-pending { color: hsl(var(--payment-pending)); }
+  .text-payment-paid { color: hsl(var(--payment-paid)); }
+  .text-payment-refunding { color: hsl(var(--payment-refunding)); }
+  .text-payment-refunded { color: hsl(var(--payment-refunded)); }
+
+  /* ==== 页面布局微调（移动端 16px 边距，不贴边） ==== */
+  .safe-x {
+    @apply px-4 sm:px-5;
+  }
+
+  /* ==== v2 物件：让每类内容一眼可辨（只用 CSS，不加图片资源） ==== */
+
+  /* 邮戳式类型标：卡片左下角的小圆点 + 类型名 */
+  .kind-stamp {
+    @apply inline-flex min-h-6 items-center gap-1.5 rounded-full px-2 text-[11px] font-semibold;
+    color: hsl(var(--muted-foreground));
+  }
+  .kind-stamp::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--kind-dot, hsl(var(--primary)));
+    flex: none;
+  }
+
+  /* 搭子：票根。左右两个半圆缺口 + 虚线撕口 */
+  .obj-ticket {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: 12px;
+    background: hsl(var(--paper));
+    color: hsl(var(--foreground));
+  }
+  .obj-ticket-stub {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    background: hsl(var(--pine-deep));
+    color: hsl(var(--sun));
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .obj-ticket-body {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    border-left: 2px dashed hsl(var(--border));
+    padding: 8px 12px;
+  }
+  .obj-ticket-body::before,
+  .obj-ticket-body::after {
+    content: "";
+    position: absolute;
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: hsl(var(--card));
+  }
+  .obj-ticket-body::before { top: -9px; }
+  .obj-ticket-body::after { bottom: -9px; }
+
+  /* 闲置：牛皮纸价签，左侧尖角 + 穿绳孔 */
+  .obj-kraft-tag {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    align-items: baseline;
+    padding: 6px 12px 6px 26px;
+    background: hsl(var(--kraft));
+    color: hsl(var(--kraft-ink));
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+    border-radius: 0 8px 8px 0;
+  }
+  .obj-kraft-tag::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 999px;
+    background: hsl(var(--card));
+  }
+
+  /* 互助：晨光便签，右上折角 */
+  .obj-sticky {
+    position: relative;
+    background: hsl(var(--sun-soft));
+    color: hsl(var(--accent-foreground));
+    border-radius: 10px 2px 10px 10px;
+  }
+  .obj-sticky::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(225deg, hsl(var(--card)) 50%, hsl(var(--sun) / 0.55) 50%);
+    border-bottom-left-radius: 3px;
+  }
+
+  /* 失物：招领单，虚线框 */
+  .obj-form {
+    border: 1.5px dashed hsl(var(--border));
+    background: hsl(var(--paper));
+    border-radius: 10px;
+  }
+
+  /* 树洞：深色信笺，衬线正文（只用系统字体） */
+  .obj-letter {
+    background: hsl(var(--letter));
+    color: hsl(var(--letter-foreground));
+    border-color: transparent;
+  }
+  .obj-letter .text-muted-foreground,
+  .obj-letter .text-foreground\/78 {
+    color: hsl(var(--letter-foreground) / 0.72);
+  }
+  .obj-letter .text-secondary-foreground,
+  .obj-letter .text-foreground {
+    color: hsl(var(--letter-foreground) / 0.8);
+  }
+  .obj-letter .bg-secondary {
+    background-color: hsl(var(--letter-foreground) / 0.1);
+    color: hsl(var(--letter-foreground));
+  }
+  .obj-letter .border-border\/40 {
+    border-color: hsl(var(--letter-foreground) / 0.1);
+  }
+  .letter-serif {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  }
+
+  /* 校园即时的呼吸灯 */
+  .campus-live {
+    animation: campus-live 2s ease-in-out infinite;
+  }
+  @keyframes campus-live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* 多级页面切换：新一层从右侧轻推进来 */
+  .step-enter {
+    animation: step-enter var(--dur-enter) var(--ease-enter) both;
+  }
+  @keyframes step-enter {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* 刚发出的消息从下方轻轻浮起 */
+  .msg-enter {
+    animation: msg-enter var(--dur-standard) var(--ease-enter) both;
+  }
+  .msg-in {
+    animation: msg-in 180ms var(--ease-enter) both;
+  }
+  @keyframes msg-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes msg-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 「N 条新消息」提示从底部弹出 */
+  .new-pill-enter {
+    animation: new-pill-enter var(--dur-enter) var(--ease-enter) both;
+  }
+  @keyframes new-pill-enter {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* 点赞：先缩后弹，360ms */
+  .like-pop {
+    animation: like-pop var(--dur-celebrate) var(--ease-celebrate);
+  }
+  @keyframes like-pop {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.76); }
+    100% { transform: scale(1); }
+  }
+
+  /* v2 数字：人数、价格、未读数等宽对齐，跳动时不晃 */
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* v2 统一按压反馈：80ms 缩到 0.97，松手 200ms 回弹 */
+  .press {
+    transition: transform var(--dur-standard) var(--ease-standard);
+  }
+  .press:active {
+    transform: scale(0.97);
+    transition-duration: var(--dur-press);
+  }
+}
+
+/*
+ * 手机上滚动时一直挂在屏幕上的吸顶栏、底部操作条，不做背景模糊。
+ * 这些元素用了 Tailwind 的 backdrop-blur-* 工具类（优先级高于组件层），
+ * 所以这里用 !important 统一兜底；全屏遮罩（inset-0）只在弹层打开时出现，保留。
+ */
+@media (max-width: 640px) {
+  .frosted-nav,
+  .frosted-shell,
+  .sticky[class*="backdrop-blur"],
+  .fixed[class*="backdrop-blur"]:not([class*="inset-0"]) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .sticky[class*="backdrop-blur"][class*="bg-background"] {
+    background-color: hsl(var(--background) / 0.97) !important;
+  }
+
+  /* 写评论时键盘弹起，底部常驻的主操作先让开，不挡输入框 */
+  body:has(textarea:focus, input:not([type="checkbox"]):not([type="radio"]):focus) [data-sticky-primary-action] {
+    display: none;
+  }
+}
+
+/* 系统开启"减少动态效果"时，去掉位移与循环动画，只保留瞬时状态变化 */
+@keyframes detail-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-enter,
+.detail-preview-enter {
+  animation: detail-enter 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 仅 E2E：Next dev 的安全/问题徽标悬浮在左下角，会拦截底部导航与互动条点击。
+   生产与人工 dev 不受影响（data-e2e 只在 E2E_TEST_MODE=true 时输出）。 */
+html[data-e2e="true"] nextjs-portal {
+  display: none !important;
+}
+
+
+/* wechat in-app browser adaptations */
+[data-wechat-only] { display: none; }
+html[data-wechat="true"] [data-wechat-hide] { display: none !important; }
+html[data-wechat="true"] [data-wechat-only] { display: block; }

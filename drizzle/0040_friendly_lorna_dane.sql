@@ -1,0 +1,1 @@
+ALTER TABLE "content_operations" ADD COLUMN "weight" integer DEFAULT 5 NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "account_deletion_requests" ADD COLUMN "media_policy" text DEFAULT 'keep' NOT NULL;

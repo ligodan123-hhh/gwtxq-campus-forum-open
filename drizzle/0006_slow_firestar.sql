@@ -1,0 +1,1 @@
+ALTER TABLE "profiles" ADD COLUMN "study_stage" text DEFAULT 'unspecified' NOT NULL;
